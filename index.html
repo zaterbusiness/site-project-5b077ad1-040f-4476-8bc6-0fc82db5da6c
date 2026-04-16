@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NEXUS AI — The Intelligent Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--void:#030310;--dark:#05050f;--panel:#08081a;--indigo:#6366f1;--cyan:#06b6d4;--white:#f0f0ff;--muted:rgba(240,240,255,0.4);}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--indigo);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%,100%{opacity:0.4;filter:blur(40px)}50%{opacity:0.8;filter:blur(60px)}}
+@keyframes scan{0%{top:-2px}100%{top:100%}}
+@keyframes glitch{0%,90%,100%{transform:translateX(0)}92%{transform:translateX(-4px)}96%{transform:translateX(4px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(3,3,16,0.8);backdrop-filter:blur(24px);border-bottom:1px solid rgba(99,102,241,0.1);transition:all 0.3s;}
+.nav-logo{font-size:22px;font-weight:900;background:linear-gradient(90deg,var(--indigo),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:3px;}
+.nav-links{display:flex;gap:36px;align-items:center;}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-badge{display:flex;align-items:center;gap:6px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);padding:4px 12px;border-radius:100px;font-size:10px;color:rgba(129,140,248,0.8);}
+.nav-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s ease-in-out infinite;}
+.nav-btns{display:flex;gap:12px;}
+.btn-nav{font-size:12px;padding:9px 22px;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;}
+.btn-nav-ghost{background:transparent;color:var(--muted);border:1px solid rgba(99,102,241,0.2);}
+.btn-nav-ghost:hover{border-color:var(--indigo);color:var(--white);}
+.btn-nav-primary{background:linear-gradient(135deg,var(--indigo),var(--cyan));color:#fff;border:none;font-weight:600;}
+.btn-nav-primary:hover{opacity:0.88;transform:translateY(-1px);}
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:80px 60px;gap:60px;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(99,102,241,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,0.04) 1px,transparent 1px);background-size:48px 48px;}
+.hero-glow{position:absolute;border-radius:50%;animation:glow 4s ease-in-out infinite;pointer-events:none;}
+.hero-glow-1{width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,0.12),transparent);top:10%;left:15%;}
+.hero-glow-2{width:400px;height:400px;background:radial-gradient(circle,rgba(6,182,212,0.1),transparent);bottom:20%;right:20%;animation-delay:2s;}
+.hero-scanline{position:absolute;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(99,102,241,0.3),transparent);animation:scan 6s linear infinite;}
+.hero-left{position:relative;z-index:2;max-width:580px;}
+.hero-announce{display:inline-flex;align-items:center;gap:10px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.25);padding:8px 16px;border-radius:100px;font-size:11px;color:rgba(129,140,248,0.9);margin-bottom:32px;animation:fadeUp 0.8s ease 0.2s both;}
+.announce-tag{background:linear-gradient(90deg,var(--indigo),var(--cyan));padding:2px 8px;border-radius:100px;font-size:9px;font-weight:700;color:#fff;}
+.hero-title{font-size:clamp(40px,7vw,80px);font-weight:900;line-height:0.95;letter-spacing:-2px;margin-bottom:24px;animation:fadeUp 0.8s ease 0.4s both;}
+.hero-title .grad{background:linear-gradient(135deg,var(--white) 0%,#a5b4fc 50%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glitch 8s ease infinite;}
+.hero-title .accent{color:var(--cyan);}
+.hero-sub{font-size:15px;color:var(--muted);line-height:1.8;max-width:460px;margin-bottom:40px;animation:fadeUp 0.8s ease 0.6s both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;animation:fadeUp 0.8s ease 0.8s both;}
+.btn-hero-primary{background:linear-gradient(135deg,var(--indigo),var(--cyan));color:#fff;border:none;padding:16px 40px;font-size:14px;font-weight:600;cursor:pointer;border-radius:8px;transition:all 0.3s;font-family:'Inter',sans-serif;}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(99,102,241,0.4);}
+.btn-hero-ghost{background:transparent;color:var(--white);border:1px solid rgba(240,240,255,0.2);padding:16px 40px;font-size:14px;cursor:pointer;border-radius:8px;transition:all 0.3s;font-family:'Inter',sans-serif;}
+.btn-hero-ghost:hover{border-color:var(--indigo);}
+.hero-trust{display:flex;align-items:center;gap:16px;animation:fadeUp 0.8s ease 1s both;}
+.trust-avatars{display:flex;}
+.trust-avatar{width:32px;height:32px;border-radius:50%;border:2px solid var(--void);background:linear-gradient(135deg,#2a2a4a,#3a3a6a);margin-left:-8px;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.trust-avatar:first-child{margin-left:0;}
+.trust-text{font-size:12px;color:var(--muted);}
+.trust-text strong{color:var(--white);}
+.hero-right{position:relative;z-index:2;}
+.hero-terminal{background:var(--panel);border:1px solid rgba(99,102,241,0.2);border-radius:12px;padding:24px;width:360px;font-family:'Space Mono',monospace;animation:slideLeft 0.8s ease 0.5s both;box-shadow:0 24px 80px rgba(0,0,0,0.5);}
+.terminal-header{display:flex;align-items:center;gap:8px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(99,102,241,0.1);}
+.t-dot{width:10px;height:10px;border-radius:50%;}
+.t-title{font-size:11px;color:var(--muted);margin-left:8px;}
+.terminal-lines{display:flex;flex-direction:column;gap:8px;}
+.t-line{font-size:12px;line-height:1.6;}
+.t-prompt{color:rgba(99,102,241,0.7);}
+.t-cmd{color:#a5b4fc;}
+.t-output{color:var(--muted);}
+.t-success{color:#4ade80;}
+.t-cyan{color:var(--cyan);}
+.t-cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);animation:blink 1s step-start infinite;vertical-align:text-bottom;}
+.marquee{overflow:hidden;border-top:1px solid rgba(99,102,241,0.1);border-bottom:1px solid rgba(99,102,241,0.1);padding:14px 0;background:rgba(8,8,26,0.8);}
+.marquee-inner{display:inline-flex;white-space:nowrap;animation:marquee 25s linear infinite;}
+.marquee-item{font-size:11px;color:var(--muted);padding:0 28px;letter-spacing:2px;text-transform:uppercase;font-family:'Space Mono',monospace;}
+.features{padding:100px 60px;background:var(--dark);}
+.section-eyebrow{font-size:10px;letter-spacing:4px;color:var(--indigo);text-transform:uppercase;margin-bottom:16px;text-align:center;}
+.section-title{font-size:clamp(28px,5vw,52px);font-weight:900;letter-spacing:-1px;text-align:center;margin-bottom:12px;}
+.section-sub{font-size:14px;color:var(--muted);max-width:480px;margin:0 auto 60px;text-align:center;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.1);}
+.feat-card{background:var(--dark);padding:0;transition:all 0.3s;position:relative;overflow:hidden;}
+.feat-card:hover{background:var(--panel);}
+.feat-card-img{width:100%;height:200px;object-fit:cover;display:block;filter:brightness(0.5) saturate(0.6) hue-rotate(210deg);transition:filter 0.4s;}
+.feat-card:hover .feat-card-img{filter:brightness(0.6) saturate(0.8) hue-rotate(210deg);}
+.feat-card-body{padding:32px;}
+.feat-tag{font-size:10px;letter-spacing:2px;color:var(--indigo);text-transform:uppercase;margin-bottom:10px;}
+.feat-title{font-size:18px;font-weight:700;color:var(--white);margin-bottom:12px;}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.8;}
+.feat-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--indigo);margin-top:16px;text-decoration:none;}
+.stats-section{padding:80px 60px;background:linear-gradient(135deg,#05050f,#080818);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(99,102,241,0.1);}
+.stat-box{padding:48px;border-right:1px solid rgba(99,102,241,0.1);text-align:center;position:relative;overflow:hidden;}
+.stat-box:last-child{border-right:none;}
+.stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--indigo),transparent);opacity:0;transition:opacity 0.3s;}
+.stat-box:hover::before{opacity:1;}
+.stat-number{font-size:clamp(36px,5vw,64px);font-weight:900;background:linear-gradient(135deg,var(--white),#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:8px;}
+.stat-label{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+.pricing{padding:100px 60px;background:var(--dark);}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.price-card{background:var(--panel);border:1px solid rgba(99,102,241,0.15);border-radius:16px;padding:40px;transition:all 0.3s;position:relative;overflow:hidden;}
+.price-card.featured{border-color:rgba(99,102,241,0.5);}
+.price-card:hover{transform:translateY(-6px);}
+.price-badge{position:absolute;top:20px;right:20px;background:linear-gradient(135deg,var(--indigo),var(--cyan));color:#fff;font-size:10px;font-weight:700;padding:4px 12px;border-radius:100px;}
+.price-plan{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:16px;}
+.price-amount{font-size:52px;font-weight:900;color:var(--white);line-height:1;margin-bottom:4px;}
+.price-amount span{font-size:18px;font-weight:400;color:var(--muted);}
+.price-period{font-size:12px;color:var(--muted);margin-bottom:28px;}
+.price-divider{height:1px;background:rgba(99,102,241,0.1);margin-bottom:24px;}
+.price-features{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.pf{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);}
+.pf-check{width:18px;height:18px;border-radius:50%;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;color:var(--indigo);}
+.price-btn{width:100%;padding:14px;border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.3s;}
+.price-btn-primary{background:linear-gradient(135deg,var(--indigo),var(--cyan));color:#fff;border:none;}
+.price-btn-primary:hover{opacity:0.88;}
+.price-btn-ghost{background:transparent;color:var(--muted);border:1px solid rgba(99,102,241,0.2);}
+.price-btn-ghost:hover{border-color:var(--indigo);color:var(--white);}
+.cta{padding:100px 60px;text-align:center;position:relative;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(99,102,241,0.12),transparent 70%);}
+.cta-title{font-size:clamp(36px,6vw,72px);font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,var(--white),#a5b4fc,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1;margin-bottom:16px;}
+.cta-sub{font-size:16px;color:var(--muted);max-width:500px;margin:0 auto 40px;position:relative;z-index:1;}
+.cta-btns{display:flex;gap:16px;justify-content:center;position:relative;z-index:1;}
+footer{background:#020208;border-top:1px solid rgba(99,102,241,0.08);padding:60px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:60px;}
+.foot-logo{font-size:24px;font-weight:900;background:linear-gradient(90deg,var(--indigo),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:3px;margin-bottom:12px;}
+.foot-tagline{font-size:12px;color:var(--muted);line-height:1.8;}
+.foot-col-title{font-size:10px;letter-spacing:3px;color:rgba(99,102,241,0.7);text-transform:uppercase;margin-bottom:20px;}
+.foot-col-links{display:flex;flex-direction:column;gap:12px;}
+.foot-col-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.foot-col-links a:hover{color:var(--white);}
+.foot-bottom{background:#010106;padding:20px 60px;display:flex;justify-content:space-between;border-top:1px solid rgba(99,102,241,0.06);}
+.foot-copy{font-size:11px;color:rgba(240,240,255,0.2);letter-spacing:1px;}
+@media(max-width:1024px){.hero{flex-direction:column;padding:100px 24px 60px;}.hero-right{width:100%;}.hero-terminal{width:100%;max-width:480px;}.feat-grid{grid-template-columns:1fr 1fr;}.stats-grid{grid-template-columns:repeat(2,1fr);}.price-grid{grid-template-columns:1fr;max-width:400px;margin:60px auto 0;}}
+@media(max-width:700px){.nav{padding:14px 20px;}.features,.stats-section,.pricing,.cta{padding:60px 20px;}footer{grid-template-columns:1fr 1fr;gap:40px;padding:40px 20px;}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo">NEXUS<span style="color:var(--cyan)">AI</span></div>
+  <div class="nav-links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#">Docs</a><a href="#">Blog</a><div class="nav-badge"><div class="nav-badge-dot"></div>Live Status</div></div>
+  <div class="nav-btns"><button class="btn-nav btn-nav-ghost">Sign In</button><button class="btn-nav btn-nav-primary" onclick="alert('Starting your free trial!')">Start Free Trial</button></div>
+</nav>
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-scanline"></div>
+  <div class="hero-left">
+    <div class="hero-announce"><span class="announce-tag">NEW</span>Introducing Nexus AI v3.0 with Neural Reasoning</div>
+    <h1 class="hero-title"><div class="grad">The Platform</div><div>That <span class="accent">Thinks</span> For You</div></h1>
+    <p class="hero-sub">Nexus AI processes your entire business context in milliseconds. Automate decisions, predict outcomes, and scale intelligence across every team.</p>
+    <div class="hero-btns"><button class="btn-hero-primary" onclick="alert('Welcome!')">Start Free — No Credit Card</button><button class="btn-hero-ghost">Watch Demo ▶</button></div>
+    <div class="hero-trust"><div class="trust-avatars"><div class="trust-avatar">👤</div><div class="trust-avatar">👩</div><div class="trust-avatar">🧑</div><div class="trust-avatar">👨</div></div><div class="trust-text">Trusted by <strong>50,000+</strong> teams</div></div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-terminal">
+      <div class="terminal-header"><div class="t-dot" style="background:#ff5f57"></div><div class="t-dot" style="background:#febc2e"></div><div class="t-dot" style="background:#28c840"></div><div class="t-title">nexus-ai ~ intelligence engine</div></div>
+      <div class="terminal-lines">
+        <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">nexus analyze --context=enterprise</span></div>
+        <div class="t-line"><span class="t-output">→ Loading context... </span><span class="t-success">✓</span></div>
+        <div class="t-line"><span class="t-output">→ Patterns detected: </span><span class="t-success">2,847</span></div>
+        <div class="t-line"><span class="t-output">→ Revenue opportunity: </span><span class="t-cyan">₹4.2Cr</span></div>
+        <div class="t-line"><span class="t-success">✓ Analysis complete in 0.042s</span></div>
+        <div class="t-line"><span class="t-prompt">$ </span><div class="t-cursor"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="marquee">
+  <div class="marquee-inner">
+    <span class="marquee-item">Neural Processing ·</span><span class="marquee-item">Real-time Analytics ·</span><span class="marquee-item">Autonomous Agents ·</span><span class="marquee-item">SOC 2 Certified ·</span><span class="marquee-item">99.99% Uptime ·</span><span class="marquee-item">150+ Integrations ·</span>
+    <span class="marquee-item">Neural Processing ·</span><span class="marquee-item">Real-time Analytics ·</span><span class="marquee-item">Autonomous Agents ·</span><span class="marquee-item">SOC 2 Certified ·</span>
+  </div>
+</div>
+<section class="features" id="features">
+  <div class="section-eyebrow">Platform Capabilities</div>
+  <h2 class="section-title">Built for Scale. Designed for Speed.</h2>
+  <p class="section-sub">Every feature engineered to process millions of data points in real-time.</p>
+  <div class="feat-grid">
+    <div class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=85" alt="AI"/><div class="feat-card-body"><div class="feat-tag">Core AI</div><div class="feat-title">Neural Reasoning Engine</div><div class="feat-desc">Processes complex multi-step reasoning with context windows of 1M tokens, enabling deep analysis of entire codebases and financial records.</div><a href="#" class="feat-link">Learn more →</a></div></div>
+    <div class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=85" alt="Analytics"/><div class="feat-card-body"><div class="feat-tag">Analytics</div><div class="feat-title">Predictive Intelligence</div><div class="feat-desc">Move from reactive to predictive. Nexus AI identifies trends 6 weeks before they appear in traditional dashboards.</div><a href="#" class="feat-link">Learn more →</a></div></div>
+    <div class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=85" alt="Infrastructure"/><div class="feat-card-body"><div class="feat-tag">Infrastructure</div><div class="feat-title">Global Scale</div><div class="feat-desc">Our distributed network spans 150+ data centers globally. P99 latency under 50ms for every user.</div><a href="#" class="feat-link">Learn more →</a></div></div>
+    <div class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&q=85" alt="Security"/><div class="feat-card-body"><div class="feat-tag">Security</div><div class="feat-title">Enterprise-Grade Security</div><div class="feat-desc">SOC 2 Type II, GDPR, HIPAA compliant. End-to-end encryption and zero data retention options.</div><a href="#" class="feat-link">Learn more →</a></div></div>
+    <div class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=85" alt="Agents"/><div class="feat-card-body"><div class="feat-tag">Automation</div><div class="feat-title">Autonomous AI Agents</div><div class="feat-desc">Deploy agents that work autonomously — browsing the web, writing code, and completing multi-step workflows.</div><a href="#" class="feat-link">Learn more →</a></div></div>
+    <div class="feat-card"><img class="feat-card-img" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=85" alt="Team"/><div class="feat-card-body"><div class="feat-tag">Collaboration</div><div class="feat-title">Team Intelligence</div><div class="feat-desc">Shared workspaces, role-based access, and real-time collaboration across all AI workflows.</div><a href="#" class="feat-link">Learn more →</a></div></div>
+  </div>
+</section>
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-box"><div class="stat-number" data-target="50000">0</div><div class="stat-label">Teams Using Nexus</div></div>
+    <div class="stat-box"><div class="stat-number" data-target="99">0</div><div class="stat-label">Uptime SLA %</div></div>
+    <div class="stat-box"><div class="stat-number">2.4B</div><div class="stat-label">Requests / Day</div></div>
+    <div class="stat-box"><div class="stat-number">42x</div><div class="stat-label">Avg ROI Multiplier</div></div>
+  </div>
+</div>
+<section class="pricing" id="pricing">
+  <div class="section-eyebrow">Simple Pricing</div>
+  <h2 class="section-title">Start Free. Scale Fast.</h2>
+  <div class="price-grid">
+    <div class="price-card"><div class="price-plan">Starter</div><div class="price-amount">₹0<span>/mo</span></div><div class="price-period">Free forever</div><div class="price-divider"></div><div class="price-features"><div class="pf"><div class="pf-check">✓</div>100K API calls/month</div><div class="pf"><div class="pf-check">✓</div>5 AI agents</div><div class="pf"><div class="pf-check">✓</div>Basic analytics</div></div><button class="price-btn price-btn-ghost">Get Started Free</button></div>
+    <div class="price-card featured"><div class="price-badge">Most Popular</div><div class="price-plan">Pro</div><div class="price-amount">₹4,999<span>/mo</span></div><div class="price-period">Billed annually · Save 20%</div><div class="price-divider"></div><div class="price-features"><div class="pf"><div class="pf-check">✓</div>10M API calls/month</div><div class="pf"><div class="pf-check">✓</div>Unlimited AI agents</div><div class="pf"><div class="pf-check">✓</div>Predictive analytics</div><div class="pf"><div class="pf-check">✓</div>Priority support 24/7</div></div><button class="price-btn price-btn-primary" onclick="alert('Starting Pro trial!')">Start Pro Trial</button></div>
+    <div class="price-card"><div class="price-plan">Enterprise</div><div class="price-amount" style="font-size:36px">Custom</div><div class="price-period">Tailored to your scale</div><div class="price-divider"></div><div class="price-features"><div class="pf"><div class="pf-check">✓</div>Unlimited everything</div><div class="pf"><div class="pf-check">✓</div>Private cloud</div><div class="pf"><div class="pf-check">✓</div>SOC 2 & HIPAA</div></div><button class="price-btn price-btn-ghost" onclick="alert('Our team will reach out!')">Contact Sales</button></div>
+  </div>
+</section>
+<section class="cta"><div class="cta-bg"></div><h2 class="cta-title">Ready to Think Faster?</h2><p class="cta-sub">Join 50,000+ teams using Nexus AI to automate decisions.</p><div class="cta-btns"><button class="btn-hero-primary" onclick="alert('Welcome to Nexus AI!')">Start Free Today</button><button class="btn-hero-ghost">Talk to Sales</button></div></section>
+<footer>
+  <div><div class="foot-logo">NEXUS<span style="color:var(--cyan)">AI</span></div><div class="foot-tagline">The intelligent platform for teams that move fast.</div></div>
+  <div><div class="foot-col-title">Product</div><div class="foot-col-links"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Changelog</a></div></div>
+  <div><div class="foot-col-title">Company</div><div class="foot-col-links"><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a></div></div>
+  <div><div class="foot-col-title">Legal</div><div class="foot-col-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div></div>
+</footer>
+<div class="foot-bottom"><div class="foot-copy">© 2024 Nexus AI Inc.</div><div class="foot-copy">SF · Mumbai · Singapore</div></div>
+<script>
+const counters=document.querySelectorAll('[data-target]');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const target=parseFloat(e.target.dataset.target);let current=0;const step=target/60;const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer);}e.target.textContent=Math.floor(current).toLocaleString()+'+';},20);obs.unobserve(e.target);}});},{threshold:0.5});
+counters.forEach(c=>obs.observe(c));
+const cards=document.querySelectorAll('.feat-card,.price-card,.stat-box');
+const cobs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>{e.target.style.animation='fadeUp 0.6s ease forwards';e.target.style.opacity='1';},i*80);}});},{threshold:0.1});
+cards.forEach(c=>{c.style.opacity='0';cobs.observe(c);});
+</script>
+</body></html>
